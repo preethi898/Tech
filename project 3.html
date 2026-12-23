@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechSpark 2027</title>
+<style>
+/* EDIT ZONE 1: COLOURS AND FONTS */
+:root {
+  --main-color: #4C1D95;
+  --background-color: #F5F3FF;
+  --accent-color: #BE185D;
+  --text-color: #1F2937;
+  --heading-font: "Trebuchet MS", sans-serif;
+  --body-font: Verdana, sans-serif;
+  --corner: 12px;
+
+  /* EDIT ZONE 2: ANIMATION */
+  --fade-time: 0.8s;
+  --fade-distance: 40px;
+  --hover-time: 0.3s;
+  --hover-lift: -8px;
+}
+
+/* BASIC STYLES */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--body-font);
+  background: var(--background-color);
+  color: var(--text-color);
+  line-height: 1.6;
+}
+h1, h2, h3, .logo { font-family: var(--heading-font); line-height: 1.25; }
+h2 { color: var(--main-color); text-align: center; font-size: 2rem; margin-bottom: 1.5rem; }
+h3 { color: var(--main-color); }
+section { padding: 4rem 1.25rem; max-width: 1000px; margin: 0 auto; scroll-margin-top: 110px; }
+.center { text-align: center; }
+
+/* HEADER */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--main-color);
+  color: white;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.25rem;
+}
+.logo { font-size: 1.3rem; font-weight: bold; }
+nav { display: flex; flex-wrap: wrap; gap: 0.25rem 0.9rem; }
+nav a { color: white; text-decoration: none; font-size: 0.85rem; }
+nav a:hover { text-decoration: underline; }
+
+/* HERO */
+.hero { text-align: center; }
+.hero h1 { color: var(--main-color); font-size: clamp(2rem, 6vw, 3.5rem); margin: 0.5rem 0 1rem; }
+.countdown { display: flex; justify-content: center; gap: 0.6rem; margin: 2rem 0; }
+.time-box {
+  background: var(--main-color);
+  color: white;
+  border-radius: var(--corner);
+  padding: 0.8rem 0.3rem;
+  flex: 1;
+  max-width: 110px;
+}
+.time-box strong { display: block; font-size: 1.8rem; font-family: var(--heading-font); }
+.time-box span { font-size: 0.7rem; }
+#started { display: none; color: var(--accent-color); font-size: 1.5rem; font-weight: bold; margin: 2rem 0; }
+.button {
+  display: inline-block;
+  background: var(--accent-color);
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 0.85rem 2rem;
+  border-radius: var(--corner);
+  transition: transform var(--hover-time);
+}
+.button:hover { transform: translateY(var(--hover-lift)); }
+
+/* CARDS */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; }
+.card {
+  background: white;
+  border-radius: var(--corner);
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--text-color) 12%, transparent);
+  transition: transform var(--hover-time), box-shadow var(--hover-time);
+}
+.card:hover {
+  transform: translateY(var(--hover-lift));
+  box-shadow: 0 12px 24px color-mix(in srgb, var(--text-color) 20%, transparent);
+}
+.emoji { font-size: 2.5rem; }
+
+/* TIMELINE */
+.timeline { list-style: none; max-width: 500px; margin: 0 auto; border-left: 4px solid var(--main-color); }
+.timeline li { position: relative; padding: 0 0 1.5rem 1.5rem; }
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -10px;
+  top: 5px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent-color);
+}
+.timeline strong { display: block; color: var(--main-color); }
+
+/* FAQ */
+details {
+  background: white;
+  border-radius: var(--corner);
+  padding: 1rem 1.25rem;
+  margin: 0 auto 0.8rem;
+  max-width: 700px;
+}
+summary { cursor: pointer; font-weight: bold; color: var(--main-color); }
+details p { margin-top: 0.6rem; }
+
+/* FOOTER */
+footer { background: var(--main-color); color: white; text-align: center; padding: 1.5rem; font-size: 0.85rem; }
+
+/* FADE-IN ANIMATION */
+.fade { opacity: 0; transform: translateY(var(--fade-distance)); transition: opacity var(--fade-time), transform var(--fade-time); }
+.fade.show { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER SECTION -->
+<header>
+  <div class="logo">⚡ TechSpark 2027</div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About Us</a>
+    <a href="#services">Services</a>
+    <a href="#events">Events</a>
+    <a href="#schedule">Schedule</a>
+    <a href="#projects">Projects</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#clients">Clients</a>
+    <a href="#faq">FAQ</a>
+    <a href="#contact">Contact Us</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- HERO SECTION -->
+<section id="home" class="hero">
+  <p>🚀 College Tech Fest</p>
+  <h1>One day. Five events. Endless ideas.</h1>
+  <p>📅 20 February 2027, 9 AM<br>📍 College Main Auditorium</p>
+
+  <div class="countdown" id="countdown">
+    <div class="time-box"><strong id="days">0</strong><span>Days</span></div>
+    <div class="time-box"><strong id="hours">0</strong><span>Hours</span></div>
+    <div class="time-box"><strong id="minutes">0</strong><span>Minutes</span></div>
+    <div class="time-box"><strong id="seconds">0</strong><span>Seconds</span></div>
+  </div>
+  <p id="started">The event has started!</p>
+
+  <a href="#events" class="button">View Events</a>
+</section>
+
+<!-- ABOUT US SECTION -->
+<section id="about" class="center">
+  <h2>About Us</h2>
+  <p>TechSpark 2027 is a one-day college tech fest with five events. Code, answer, design, build or play. Pick your favourite, bring your friends and join in!</p>
+</section>
+
+<!-- SERVICES SECTION -->
+<section id="services">
+  <h2>Services</h2>
+  <div class="cards">
+    <div class="card"><div class="emoji">🧭</div><h3>Service 1</h3><p>Add details here</p></div>
+    <div class="card"><div class="emoji">🤝</div><h3>Service 2</h3><p>Add details here</p></div>
+    <div class="card"><div class="emoji">🛠️</div><h3>Service 3</h3><p>Add details here</p></div>
+  </div>
+</section>
+
+<!-- EVENTS SECTION -->
+<section id="events">
+  <h2>Events</h2>
+  <div class="cards">
+    <div class="card"><div class="emoji">💻</div><h3>Coding Contest</h3><p>Rules: Add details here</p></div>
+    <div class="card"><div class="emoji">🧠</div><h3>Quiz</h3><p>Rules: Add details here</p></div>
+    <div class="card"><div class="emoji">🎨</div><h3>Poster Design</h3><p>Rules: Add details here</p></div>
+    <div class="card"><div class="emoji">🔬</div><h3>Project Expo</h3><p>Rules: Add details here</p></div>
+    <div class="card"><div class="emoji">🎮</div><h3>Gaming</h3><p>Rules: Add details here</p></div>
+  </div>
+</section>
+
+<!-- SCHEDULE SECTION -->
+<section id="schedule">
+  <h2>Schedule</h2>
+  <ul class="timeline">
+    <li><strong>9 AM</strong>🎤 Inauguration</li>
+    <li><strong>10 AM</strong>🏁 Events begin</li>
+    <li><strong>1 PM</strong>🍽️ Lunch</li>
+    <li><strong>2 PM</strong>🔥 Finals</li>
+    <li><strong>4 PM</strong>🏆 Prize distribution</li>
+  </ul>
+</section>
+
+<!-- PROJECTS SECTION -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="cards">
+    <div class="card"><div class="emoji">💡</div><h3>Project 1</h3><p>Add details here</p></div>
+    <div class="card"><div class="emoji">🤖</div><h3>Project 2</h3><p>Add details here</p></div>
+    <div class="card"><div class="emoji">📱</div><h3>Project 3</h3><p>Add details here</p></div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS SECTION -->
+<section id="testimonials">
+  <h2>Testimonials</h2>
+  <div class="cards">
+    <div class="card"><div class="emoji">💬</div><p>Add details here</p><h3>Student name</h3></div>
+    <div class="card"><div class="emoji">💬</div><p>Add details here</p><h3>Student name</h3></div>
+  </div>
+</section>
+
+<!-- CLIENTS SECTION -->
+<section id="clients">
+  <h2>Clients</h2>
+  <div class="cards">
+    <div class="card"><div class="emoji">🏢</div><p>Add details here</p></div>
+    <div class="card"><div class="emoji">🏢</div><p>Add details here</p></div>
+    <div class="card"><div class="emoji">🏢</div><p>Add details here</p></div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section id="faq">
+  <h2>FAQs</h2>
+  <details>
+    <summary>When and where is TechSpark 2027?</summary>
+    <p>20 February 2027, 9 AM, at the College Main Auditorium.</p>
+  </details>
+  <details>
+    <summary>Which events can I join?</summary>
+    <p>Coding Contest, Quiz, Poster Design, Project Expo and Gaming.</p>
+  </details>
+  <details>
+    <summary>How do I register?</summary>
+    <p>Add details here</p>
+  </details>
+</section>
+
+<!-- CONTACT US SECTION -->
+<section id="contact" class="center">
+  <h2>Contact Us</h2>
+  <p>📍 College Main Auditorium</p>
+  <p>📧 Email: Add details here</p>
+  <p>📞 Phone: Add details here</p>
+</section>
+
+</main>
+
+<!-- FOOTER SECTION -->
+<footer>
+  <p>⚡ TechSpark 2027 · 20 February 2027 · College Main Auditorium</p>
+</footer>
+
+<script>
+// EDIT ZONE 3: SETTINGS
+const FADE_START = 0.2;
+const EVENT_DATE = "2027-02-20T09:00:00";
+
+// COUNTDOWN
+const eventTime = new Date(EVENT_DATE).getTime();
+let timer;
+
+function updateCountdown() {
+  const left = eventTime - Date.now();
+
+  if (left <= 0) {
+    document.getElementById("countdown").style.display = "none";
+    document.getElementById("started").style.display = "block";
+    clearInterval(timer);
+    return;
+  }
+
+  const total = Math.floor(left / 1000);
+  document.getElementById("days").textContent = Math.floor(total / 86400);
+  document.getElementById("hours").textContent = Math.floor(total / 3600) % 24;
+  document.getElementById("minutes").textContent = Math.floor(total / 60) % 60;
+  document.getElementById("seconds").textContent = total % 60;
+}
+
+timer = setInterval(updateCountdown, 1000);
+updateCountdown();
+
+// FADE IN SECTIONS ON SCROLL
+if ("IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: FADE_START });
+
+  document.querySelectorAll("section").forEach(function (section) {
+    section.classList.add("fade");
+    observer.observe(section);
+  });
+}
+</script>
+</body>
+</html>
